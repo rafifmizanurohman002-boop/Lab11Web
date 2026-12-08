@@ -1,0 +1,5 @@
+# Modul PDF tidak di-push ke repository
+*.pdf
+
+# File sementara hasil pengujian otomatis
+_*.html

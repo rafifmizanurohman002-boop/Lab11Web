@@ -1,0 +1,83 @@
+HASIL PENGUJIAN OTOMATIS - lab11_auth (Praktikum 11: Autentikasi dan Manajemen Sesi PHP)
+Waktu        : 2026-12-08 21:09:55
+Browser      : Playwright/Chromium headless (interaksi form, klik tombol, POST, login/logout)
+Base URL     : http://localhost/lab11_auth
+Total        : 75 pemeriksaan | 75 PASS | 0 FAIL
+========================================================================================
+ 1. [PASS] Route /beranda/index tanpa index.php (URL rewrite) HTTP 200  | 200
+ 2. [PASS] Template bersama terpakai (header + sidebar + footer)
+ 3. [PASS] Beranda menampilkan status 'belum login'
+ 4. [PASS] Sidebar tamu menampilkan menu Login & Registrasi
+ 5. [PASS] Sidebar tamu TIDAK menampilkan menu terproteksi
+ 6. [PASS] Skenario 1: akses /auth/register menampilkan form registrasi  | 200
+ 7. [PASS] Form registrasi memuat nama, email, password, konfirmasi
+ 8. [PASS] Form registrasi TIDAK menyediakan pilihan role
+ 9. [PASS] Form login menampilkan email + password
+10. [PASS] Tautan menukar login <-> registrasi tersedia
+11. [PASS] Skenario 2: data kosong / email tidak valid ditolak server
+12. [PASS] Skenario 3: password kurang dari 8 karakter ditolak
+13. [PASS] Konfirmasi password tidak sama ditolak
+14. [PASS] Skenario 5: registrasi valid diterima server
+15. [PASS] Skenario 4: email sudah terdaftar ditolak
+16. [PASS] Registrasi dengan injeksi field role=admin tetap diterima
+17. [PASS] Skenario 5: password tersimpan sebagai hash bcrypt ($2y$)  | $2y$10$1ArecNdhLm0be...
+18. [PASS] Hash di database bukan password teks biasa
+19. [PASS] Role akun registrasi publik = 'user'  | user
+20. [PASS] Injeksi role saat registrasi diabaikan (role tetap 'user')  | user
+21. [PASS] Skenario 6: login password salah ditolak
+22. [PASS] Pesan login umum (tidak menyebut status email terdaftar)
+23. [PASS] Email tidak terdaftar memakai pesan umum yang sama
+24. [PASS] Skenario 8: dashboard tanpa login dialihkan ke login  | http://localhost/lab11_auth/auth/login
+25. [PASS] Route tambah artikel tanpa login dialihkan ke login  | http://localhost/lab11_auth/auth/login
+26. [PASS] Route Form+Database tanpa login dialihkan ke login  | http://localhost/lab11_auth/auth/login
+27. [PASS] Skenario 11: route tak terdaftar menampilkan 404  | 404
+28. [PASS] Halaman 404 menampilkan nama route
+29. [PASS] Modul tak dikenal -> 404  | 404
+30. [PASS] Path traversal ditolak whitelist -> 404  | 404
+31. [PASS] Skenario 7: login benar -> session dibuat, dashboard terbuka  | http://localhost/lab11_auth/dashboard/index
+32. [PASS] Dashboard menyapa dengan nama dari session
+33. [PASS] Dashboard menampilkan email & role dari session
+34. [PASS] Skenario 9: refresh dashboard, status login tetap aktif
+35. [PASS] Halaman profil (tugas 4) menampilkan nama, email, role session
+36. [PASS] Sidebar login menampilkan Dashboard, Profil, Tambah Artikel, Logout
+37. [PASS] Sidebar login TIDAK menampilkan Login/Registrasi
+38. [PASS] Sidebar user biasa TIDAK menampilkan menu admin
+39. [PASS] Daftar artikel HTTP 200 (route terproteksi terbuka saat login)  | 200
+40. [PASS] Data awal artikel tampil
+41. [PASS] Sidebar menandai menu artikel aktif
+42. [PASS] Validasi server: judul/kategori/isi kosong ditolak
+43. [PASS] Setelah Simpan: redirect ke daftar + pesan sukses
+44. [PASS] Karakter khusus & tag judul di-escape saat ditampilkan
+45. [PASS] GET route hapus ditolak (artikel tetap ada)
+46. [PASS] Form ubah terisi data lama
+47. [PASS] Setelah Ubah: judul baru tampil + pesan sukses
+48. [PASS] Setelah Hapus: pesan sukses + artikel hilang dari daftar
+49. [PASS] Kategori baru tersimpan (route terproteksi saat login)
+50. [PASS] Kategori berhasil dihapus
+51. [PASS] Halaman class Mobil tetap berjalan
+52. [PASS] Halaman class Mahasiswa tetap berjalan
+53. [PASS] Halaman class Produk tetap berjalan
+54. [PASS] Form dinamis tetap berjalan (password, checkbox, textarea)
+55. [PASS] Penerima POST + validasi tetap berjalan
+56. [PASS] XSS: input script di-escape saat ditampilkan kembali
+57. [PASS] Uji koneksi class Database tetap berjalan
+58. [PASS] Integrasi Form+Database terbuka saat login
+59. [PASS] Tambah user dari Form+Database tetap berjalan
+60. [PASS] Hapus user dari Form+Database tetap berjalan
+61. [PASS] Logout mengarahkan ke halaman login  | http://localhost/lab11_auth/auth/login
+62. [PASS] Setelah logout sidebar kembali ke menu tamu
+63. [PASS] Skenario 10: akses dashboard setelah logout ditolak  | http://localhost/lab11_auth/auth/login
+64. [PASS] Login akun admin berhasil ke dashboard
+65. [PASS] Sidebar admin menampilkan Kelola Pengguna
+66. [PASS] Route admin/kelola terbuka untuk role admin  | 200
+67. [PASS] Tabel daftar pengguna + pilihan role tampil
+68. [PASS] Admin mengubah role akun uji -> pesan berhasil
+69. [PASS] Database menyimpan role admin hasil perubahan  | admin
+70. [PASS] Akun yang role-nya dinaikkan kini lolos pemeriksaan admin  | 200
+71. [PASS] Login akun lama hasil migrasi (hash backfill) berhasil  | http://localhost/lab11_auth/dashboard/index
+72. [PASS] Sidebar user biasa TIDAK menampilkan Kelola Pengguna
+73. [PASS] Skenario 12: role user membuka route admin -> 403  | 403
+74. [PASS] Server menampilkan pesan 403 (bukan halaman admin)
+75. [PASS] Tidak ada pesan error PHP/JS selama pengujian
+========================================================================================
+Kesimpulan: 75/75 pemeriksaan lulus.
